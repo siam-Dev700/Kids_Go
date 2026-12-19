@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#075b29">
+    <meta name="description" content="Apply for KidsGo school transportation. Our team will contact you to discuss the service.">
+    <title>Apply for KidsGo | Safe School Transport</title>
+    <style>
+        :root{--g950:#063d1d;--g900:#075b29;--g800:#087332;--g700:#0c913b;--g600:#18b83a;--g100:#eaf7ed;--yellow:#ffe500;--ink:#173b25;--muted:#68776d;--line:#dce9df;--white:#fff;--danger:#bd3030;--shadow:0 20px 55px rgba(8,75,35,.10)}
+        *,*::before,*::after{box-sizing:border-box}
+        html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+        body{margin:0;min-width:320px;min-height:100vh;overflow-x:hidden;color:var(--ink);background:radial-gradient(circle at 8% 8%,rgba(24,184,58,.075),transparent 27rem),linear-gradient(180deg,#fbfefb 0%,#f2f8f3 100%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+        button,input,select,textarea{font:inherit}a{color:inherit}
+        .site-header{width:min(1240px,calc(100% - 48px));min-height:80px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+        .brand{display:inline-flex;align-items:baseline;color:var(--g950);text-decoration:none;font-size:31px;font-weight:950;letter-spacing:-1.8px;line-height:1}
+        .brand-go{color:var(--g600)}
+        .header-note{display:flex;align-items:center;gap:8px;color:var(--g800);font-size:12px;font-weight:750}
+        .header-note svg{width:18px;height:18px;flex:0 0 18px}
+        .page-shell{width:min(1240px,calc(100% - 48px));margin:14px auto 55px;display:grid;grid-template-columns:minmax(270px,.82fr) minmax(0,1.18fr);align-items:start;gap:28px}
+        .intro-panel{position:sticky;top:20px;min-width:0;overflow:hidden;padding:38px 32px 29px;border-radius:26px;color:var(--white);background:radial-gradient(circle at 93% 5%,rgba(255,229,0,.24),transparent 15rem),linear-gradient(150deg,#0c913b 0%,#075b29 55%,#063d1d 100%);box-shadow:0 22px 52px rgba(7,91,41,.19)}
+        .intro-panel::before,.intro-panel::after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(255,255,255,.13);border-radius:50%}
+        .intro-panel::before{width:320px;height:320px;right:-180px;top:185px}.intro-panel::after{width:235px;height:235px;right:-137px;top:228px}
+        .intro-content{position:relative;z-index:1}
+        .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid rgba(255,255,255,.27);border-radius:999px;color:#f5ffe9;background:rgba(255,255,255,.10);font-size:10px;font-weight:850;letter-spacing:1.1px;text-transform:uppercase}
+        .eyebrow-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 4px rgba(255,229,0,.13)}
+        .intro-panel h1{max-width:430px;margin:24px 0 13px;font-size:clamp(35px,4vw,51px);line-height:1.04;letter-spacing:-2.1px}
+        .intro-panel h1 span{color:var(--yellow)}
+        .intro-copy{max-width:390px;margin:0;color:rgba(255,255,255,.84);font-size:14px;line-height:1.8}
+        .route-card{display:flex;align-items:center;gap:13px;margin:29px 0 23px;padding:15px;border:1px solid rgba(255,255,255,.32);border-radius:16px;background:rgba(255,255,255,.10);backdrop-filter:blur(8px)}
+        .route-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;color:var(--g950);background:var(--yellow)}.route-icon svg{width:23px;height:23px}
+        .route-label{color:rgba(255,255,255,.73);font-size:10px;font-weight:700}.route-value{margin-top:4px;font-size:14px;font-weight:850}
+        .benefits{display:grid;gap:10px}.benefit{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid rgba(255,255,255,.15);border-radius:14px;background:rgba(255,255,255,.07)}
+        .benefit-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;color:var(--g950);background:#f3ffe9}.benefit-icon svg{width:21px;height:21px}
+        .benefit strong{display:block;font-size:12px}.benefit small{display:block;margin-top:3px;color:rgba(255,255,255,.73);font-size:10px;line-height:1.45}
+        .intro-bottom{margin-top:25px;padding-top:18px;border-top:1px solid rgba(255,255,255,.20);color:rgba(255,255,255,.76);font-size:10px;line-height:1.7}
+        .form-card{min-width:0;padding:35px 36px 30px;border:1px solid rgba(7,91,41,.08);border-radius:26px;background:var(--white);box-shadow:var(--shadow)}
+        .form-heading{margin-bottom:25px}.form-kicker{color:var(--g700);font-size:10px;font-weight:900;letter-spacing:1.35px;text-transform:uppercase}
+        .form-heading h2{margin:9px 0 8px;color:var(--g950);font-size:clamp(25px,3vw,33px);line-height:1.15;letter-spacing:-1.1px}
+        .form-heading>p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+        .form-legend{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:15px;color:var(--muted);font-size:11px}
+        .legend-required,.required-mark{color:var(--danger);font-weight:900}.legend-optional,.optional-mark{color:#839087;font-weight:650}.optional-mark{font-size:10px}
+        .error-summary{margin:0 0 20px;padding:13px 15px;border:1px solid #f0c9c9;border-radius:12px;color:#8f2929;background:#fff7f7;font-size:12px;line-height:1.6}
+        .error-summary strong{display:block;margin-bottom:4px}.error-summary ul{margin:5px 0 0;padding-left:18px}
+        .form-section{margin-top:27px}.section-heading{display:flex;align-items:center;gap:11px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #edf2ee}
+        .section-number{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:11px;color:var(--g800);background:var(--g100);font-size:11px;font-weight:950}
+        .section-heading h3{margin:0;color:var(--g950);font-size:14px;letter-spacing:-.15px}.section-heading p{margin:4px 0 0;color:#89948c;font-size:10px;line-height:1.45}
+        .field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}.field{min-width:0}.field.full{grid-column:1/-1}
+        .field label{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:7px;color:#274b33;font-size:11px;font-weight:800}
+        .control{display:block;width:100%;min-width:0;min-height:49px;padding:12px 13px;border:1px solid var(--line);border-radius:11px;outline:none;color:var(--ink);background:#fcfefc;font-size:14px;line-height:1.4;transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+        .control::placeholder{color:#a1ada4;opacity:1}.control:hover{border-color:#b8d9c0}.control:focus{border-color:var(--g600);background:var(--white);box-shadow:0 0 0 4px rgba(24,184,58,.10)}.control[aria-invalid="true"]{border-color:#d45a5a;background:#fffafa}
+        textarea.control{min-height:94px;resize:vertical;line-height:1.55}select.control{cursor:pointer}
+        .field-help{margin:6px 1px 0;color:#87938a;font-size:10px;line-height:1.5}.field-error{margin:6px 1px 0;color:var(--danger);font-size:11px;font-weight:700;line-height:1.45}
+        .submit-area{margin-top:28px}.submit-button{width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;border:0;border-radius:13px;color:var(--white);background:linear-gradient(110deg,var(--g900),var(--g700));box-shadow:0 8px 18px rgba(7,91,41,.18);cursor:pointer;font-size:14px;font-weight:900;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;-webkit-tap-highlight-color:transparent}
+        .submit-button:hover{transform:translateY(-1px);background:linear-gradient(110deg,var(--g800),var(--g600));box-shadow:0 12px 22px rgba(7,91,41,.20)}.submit-button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}.submit-button svg{width:19px;height:19px}
+        .privacy-note{display:flex;align-items:flex-start;justify-content:center;gap:7px;margin:13px 5px 0;color:#7c8980;text-align:center;font-size:10px;line-height:1.6}.privacy-note svg{width:14px;height:14px;flex:0 0 14px;margin-top:1px;color:var(--g700)}
+        .site-footer{width:min(1240px,calc(100% - 48px));margin:-30px auto 22px;color:#819087;text-align:center;font-size:10px}.site-footer strong{color:var(--g800)}
+        @media(max-width:980px){.page-shell{width:min(760px,calc(100% - 40px));grid-template-columns:1fr;gap:20px}.intro-panel{position:relative;top:auto;padding:30px}.intro-panel h1{max-width:560px}.benefits{grid-template-columns:repeat(3,minmax(0,1fr))}.benefit{align-items:flex-start;flex-direction:column}.intro-bottom{margin-top:20px}}
+        @media(max-width:640px){
+            body{background:linear-gradient(180deg,#f7fcf8 0%,#f0f7f1 100%)}
+            .site-header{width:calc(100% - 32px);min-height:66px}.brand{font-size:28px}.header-note{gap:6px;font-size:10px}.header-note svg{width:16px;height:16px;flex-basis:16px}
+            .page-shell{width:calc(100% - 24px);margin:5px auto 38px;display:flex;flex-direction:column;gap:15px}
+            /* On phones, show the application first so parents can begin immediately. */
+            .form-card{order:1;width:100%;padding:25px 17px 22px;border-radius:20px;box-shadow:0 12px 34px rgba(8,75,35,.09)}
+            .intro-panel{order:2;width:100%;padding:24px 20px 21px;border-radius:20px}
+            .form-heading{margin-bottom:20px}.form-heading h2{font-size:26px;letter-spacing:-.8px}.form-heading>p{font-size:12px}
+            .form-section{margin-top:23px}.section-heading{align-items:flex-start;gap:10px;margin-bottom:14px}.section-heading h3{font-size:13px}.section-heading p{font-size:10px}
+            .field-grid{grid-template-columns:minmax(0,1fr);gap:14px}.field.full{grid-column:auto}.field label{margin-bottom:6px;font-size:12px}
+            /* 16px input text avoids automatic zoom on many mobile browsers. */
+            .control{min-height:52px;padding:13px;border-radius:11px;font-size:16px}textarea.control{min-height:100px}
+            .submit-area{margin-top:23px}.submit-button{min-height:56px;border-radius:12px;font-size:15px}.privacy-note{margin:12px 1px 0;font-size:10px}
+            .intro-panel h1{margin:18px 0 10px;font-size:35px;letter-spacing:-1.5px}.intro-copy{font-size:12px;line-height:1.7}.route-card{margin:19px 0 15px;padding:12px}
+            .benefits{grid-template-columns:1fr;gap:8px}.benefit{align-items:center;flex-direction:row;padding:9px 10px}.benefit strong{font-size:11px}.benefit small{font-size:10px}
+            .intro-bottom{margin-top:17px;padding-top:14px;font-size:10px}.site-footer{width:calc(100% - 28px);margin:-17px auto 18px;font-size:10px}
+        }
+        @media(max-width:360px){.site-header{width:calc(100% - 26px)}.header-note{max-width:145px;text-align:right;line-height:1.35}.page-shell{width:calc(100% - 18px)}.form-card{padding-right:14px;padding-left:14px}.form-heading h2{font-size:24px}}
+        @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="KidsGo home">Kids<span class="brand-go">Go</span></a>
+        <div class="header-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 20 6v5.4c0 5-3.4 8.1-8 9.6-4.6-1.5-8-4.6-8-9.6V6l8-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Safe Journey, Brighter Future</span>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <aside class="intro-panel">
+            <div class="intro-content">
+                <div class="eyebrow"><span class="eyebrow-dot"></span> Safe · Reliable · Comfortable</div>
+                <h1>Every school day, <span>a safer journey.</span></h1>
+                <p class="intro-copy">A dependable school transportation service designed to make everyday travel easier for children and bring peace of mind to parents.</p>
+
+                <div class="route-card">
+                    <div class="route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 19.5h17M5.5 19.5V8.8L12 4l6.5 4.8v10.7M9 19.5v-6h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 8.5 12 2l9.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                    <div><div class="route-label">A simple daily connection</div><div class="route-value">Home <span aria-hidden="true">↔</span> School</div></div>
+                </div>
+
+                <div class="benefits">
+                    <div class="benefit">
+                        <div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8 20 6v5.1c0 5.2-3.5 8.3-8 10.1-4.5-1.8-8-4.9-8-10.1V6l8-3.2Z" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <div><strong>Safety comes first</strong><small>Care and attention on every journey</small></div>
+                    </div>
+                    <div class="benefit">
+                        <div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M16 20v-1.7a3.3 3.3 0 0 0-3.3-3.3H6.3A3.3 3.3 0 0 0 3 18.3V20M9.5 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM16 4a4 4 0 0 1 0 7.7M17.2 15h.5a3.3 3.3 0 0 1 3.3 3.3V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+                        <div><strong>Parent-first communication</strong><small>Our team contacts you to discuss the details</small></div>
+                    </div>
+                    <div class="benefit">
+                        <div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+                        <div><strong>Flexible service options</strong><small>Choose the direction of transport you need</small></div>
+                    </div>
+                </div>
+
+                <div class="intro-bottom">Submit one application to get started. We’ll call you to discuss the service and confirm availability.</div>
+            </div>
+        </aside>
+
+        <section class="form-card" aria-labelledby="application-title">
+            <div class="form-heading">
+                <div class="form-kicker">Get started with KidsGo</div>
+                <h2 id="application-title">Student transport application</h2>
+                <p>Fill in the details below. Our team will contact you by phone to discuss the service and next steps.</p>
+                <div class="form-legend"><span><span class="legend-required">*</span> Required</span><span class="legend-optional">Optional fields are marked</span></div>
+            </div>
+
+            {% if errors %}
+                <div class="error-summary" role="alert" tabindex="-1">
+                    <strong>Please review your application.</strong>
+                    Some information is missing or needs to be corrected.
+                    <ul>
+                        {% for field_name, field_errors in errors.items %}
+                            {% for error in field_errors %}<li>{{ error }}</li>{% endfor %}
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'transport_application' %}">
+                {% csrf_token %}
+
+                <!-- 01: Student and school information -->
+                <section class="form-section" aria-labelledby="student-section-title">
+                    <div class="section-heading"><span class="section-number">01</span><div><h3 id="student-section-title">Student &amp; school information</h3><p>Tell us who needs the transport service.</p></div></div>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="student_name">Student full name <span class="required-mark">*</span></label>
+                            <input class="control" id="student_name" name="student_name" type="text" maxlength="150" placeholder="Enter student's full name" value="{{ form_data.student_name|default:'' }}" autocomplete="off" required aria-invalid="{% if errors.student_name %}true{% else %}false{% endif %}">
+                            {% if errors.student_name %}<p class="field-error">{{ errors.student_name.0 }}</p>{% endif %}
+                        </div>
+                        <div class="field">
+                            <label for="student_class">Class / Grade <span class="required-mark">*</span></label>
+                            <input class="control" id="student_class" name="student_class" type="text" maxlength="50" placeholder="e.g. Class 5" value="{{ form_data.student_class|default:'' }}" required aria-invalid="{% if errors.student_class %}true{% else %}false{% endif %}">
+                            {% if errors.student_class %}<p class="field-error">{{ errors.student_class.0 }}</p>{% endif %}
+                        </div>
+                        <div class="field full">
+                            <label for="school_name">School name <span class="required-mark">*</span></label>
+                            <input class="control" id="school_name" name="school_name" type="text" maxlength="200" placeholder="Enter the school's full name" value="{{ form_data.school_name|default:'' }}" required aria-invalid="{% if errors.school_name %}true{% else %}false{% endif %}">
+                            {% if errors.school_name %}<p class="field-error">{{ errors.school_name.0 }}</p>{% endif %}
+                        </div>
+                        <div class="field full">
+                            <label for="school_address">School address <span class="required-mark">*</span></label>
+                            <textarea class="control" id="school_address" name="school_address" placeholder="Enter the school area, road and full address" required aria-invalid="{% if errors.school_address %}true{% else %}false{% endif %}">{{ form_data.school_address|default:'' }}</textarea>
+                            {% if errors.school_address %}<p class="field-error">{{ errors.school_address.0 }}</p>{% endif %}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 02: Parent or guardian information -->
+                <section class="form-section" aria-labelledby="parent-section-title">
+                    <div class="section-heading"><span class="section-number">02</span><div><h3 id="parent-section-title">Parent / guardian information</h3><p>Who should our team contact about this application?</p></div></div>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="parent_name">Parent / guardian name <span class="required-mark">*</span></label>
+                            <input class="control" id="parent_name" name="parent_name" type="text" maxlength="150" placeholder="Enter parent or guardian name" value="{{ form_data.parent_name|default:'' }}" autocomplete="name" required aria-invalid="{% if errors.parent_name %}true{% else %}false{% endif %}">
+                            {% if errors.parent_name %}<p class="field-error">{{ errors.parent_name.0 }}</p>{% endif %}
+                        </div>
+                        <div class="field">
+                            <label for="relationship">Relationship with student <span class="required-mark">*</span></label>
+                            <select class="control" id="relationship" name="relationship" required aria-invalid="{% if errors.relationship %}true{% else %}false{% endif %}">
+                                <option value="" disabled {% if not form_data.relationship %}selected{% endif %}>Select relationship</option>
+                                <option value="father" {% if form_data.relationship == 'father' %}selected{% endif %}>Father</option>
+                                <option value="mother" {% if form_data.relationship == 'mother' %}selected{% endif %}>Mother</option>
+                                <option value="grandparent" {% if form_data.relationship == 'grandparent' %}selected{% endif %}>Grandparent</option>
+                                <option value="guardian" {% if form_data.relationship == 'guardian' %}selected{% endif %}>Legal Guardian</option>
+                                <option value="other" {% if form_data.relationship == 'other' %}selected{% endif %}>Other</option>
+                            </select>
+                            {% if errors.relationship %}<p class="field-error">{{ errors.relationship.0 }}</p>{% endif %}
+                        </div>
+                        <div class="field">
+                            <label for="phone_number">Primary phone number <span class="required-mark">*</span></label>
+                            <input class="control" id="phone_number" name="phone_number" type="tel" maxlength="20" placeholder="e.g. 01XXXXXXXXX" value="{{ form_data.phone_number|default:'' }}" autocomplete="tel" inputmode="tel" required aria-invalid="{% if errors.phone_number %}true{% else %}false{% endif %}">
+                            {% if errors.phone_number %}<p class="field-error">{{ errors.phone_number.0 }}</p>{% endif %}
+                            <p class="field-help">Enter a number where our team can reach you.</p>
+                        </div>
+                        <div class="field">
+                            <label for="alternative_phone">Alternative phone <span class="optional-mark">Optional</span></label>
+                            <input class="control" id="alternative_phone" name="alternative_phone" type="tel" maxlength="20" placeholder="Another contact number" value="{{ form_data.alternative_phone|default:'' }}" inputmode="tel" aria-invalid="{% if errors.alternative_phone %}true{% else %}false{% endif %}">
+                            {% if errors.alternative_phone %}<p class="field-error">{{ errors.alternative_phone.0 }}</p>{% endif %}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 03: Home address and requested service -->
+                <section class="form-section" aria-labelledby="transport-section-title">
+                    <div class="section-heading"><span class="section-number">03</span><div><h3 id="transport-section-title">Home address &amp; transport</h3><p>Where does the student live, and which service do you need?</p></div></div>
+                    <div class="field-grid">
+                        <div class="field full">
+                            <label for="home_address">Home address <span class="required-mark">*</span></label>
+                            <textarea class="control" id="home_address" name="home_address" placeholder="House / building, road, area and district" required aria-invalid="{% if errors.home_address %}true{% else %}false{% endif %}">{{ form_data.home_address|default:'' }}</textarea>
+                            {% if errors.home_address %}<p class="field-error">{{ errors.home_address.0 }}</p>{% endif %}
+                        </div>
+                        <div class="field">
+                            <label for="nearby_landmark">Nearby landmark <span class="optional-mark">Optional</span></label>
+                            <input class="control" id="nearby_landmark" name="nearby_landmark" type="text" maxlength="200" placeholder="e.g. Near the main market" value="{{ form_data.nearby_landmark|default:'' }}" aria-invalid="{% if errors.nearby_landmark %}true{% else %}false{% endif %}">
+                            {% if errors.nearby_landmark %}<p class="field-error">{{ errors.nearby_landmark.0 }}</p>{% endif %}
+                        </div>
+                        <div class="field">
+                            <label for="service_type">Service required <span class="required-mark">*</span></label>
+                            <select class="control" id="service_type" name="service_type" required aria-invalid="{% if errors.service_type %}true{% else %}false{% endif %}">
+                                <option value="" disabled {% if not form_data.service_type %}selected{% endif %}>Select a service</option>
+                                <option value="home_to_school" {% if form_data.service_type == 'home_to_school' %}selected{% endif %}>Home to School</option>
+                                <option value="school_to_home" {% if form_data.service_type == 'school_to_home' %}selected{% endif %}>School to Home</option>
+                                <option value="both_ways" {% if form_data.service_type == 'both_ways' %}selected{% endif %}>Both Ways</option>
+                            </select>
+                            {% if errors.service_type %}<p class="field-error">{{ errors.service_type.0 }}</p>{% endif %}
+                        </div>
+                    </div>
+                </section>
+
+                <div class="submit-area">
+                    <button class="submit-button" type="submit"><span>Submit Application</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 20 6v5.2c0 5-3.4 8.2-8 9.8-4.6-1.6-8-4.8-8-9.8V6l8-3Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 12v-1.5a3 3 0 0 1 6 0V12m-6 0h6v4H9v-4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Your details will be used to review this application and contact you about KidsGo. Submitting this form does not confirm a booking.</p>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">© {% now "Y" %} <strong>KidsGo</strong>. Safe Journey, Brighter Future.</footer>
+</body>
+</html>
