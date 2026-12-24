@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KidsGo | Application Details</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f8f1;
+            color: #263328;
+        }
+
+        /* Header */
+
+        .header {
+            background: #1f7a42;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #ffe45c;
+        }
+
+        .header-text {
+            font-size: 14px;
+        }
+
+        /* Container */
+
+        .container {
+            width: 90%;
+            max-width: 850px;
+            margin: 35px auto;
+        }
+
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #1f7a42;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 22px;
+        }
+
+        .heading {
+            margin-bottom: 22px;
+        }
+
+        .heading h1 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #718071;
+            font-size: 14px;
+        }
+
+        /* Details Card */
+
+        .details-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+            border: 1px solid #edf1e9;
+            margin-bottom: 20px;
+        }
+
+        .details-card h2 {
+            font-size: 17px;
+            margin-bottom: 20px;
+            color: #1f7a42;
+            border-bottom: 1px solid #edf1e9;
+            padding-bottom: 12px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f2ed;
+            font-size: 14px;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            color: #718071;
+            font-weight: bold;
+        }
+
+        .value {
+            text-align: right;
+            max-width: 60%;
+            overflow-wrap: anywhere;
+        }
+
+        /* Status */
+
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fff3c4;
+            color: #967000;
+        }
+
+        .contacted {
+            background: #dceeff;
+            color: #1764a0;
+        }
+
+        .approved {
+            background: #d9f7e2;
+            color: #16803d;
+        }
+
+        .rejected {
+            background: #ffe0e0;
+            color: #c0392b;
+        }
+
+        /* Actions */
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .confirm-btn {
+            background: #1f9d55;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #ffe8e8;
+            color: #d93636;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+
+            .header {
+                padding: 16px 5%;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .header-text {
+                font-size: 11px;
+            }
+
+            .container {
+                width: 92%;
+                margin: 25px auto;
+            }
+
+            .details-card {
+                padding: 18px;
+            }
+
+            .heading h1 {
+                font-size: 22px;
+            }
+
+            .detail-row {
+                flex-direction: column;
+                gap: 7px;
+            }
+
+            .value {
+                text-align: left;
+                max-width: 100%;
+            }
+
+            .actions {
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+
+            .actions .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- Header -->
+
+    <header class="header">
+
+        <div class="logo">
+            Kids<span>Go</span>
+        </div>
+
+        <div class="header-text">
+            Application Details
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+
+        <a href="{% url 'dashboard' %}" class="back-btn">
+            ← Back to Applications
+        </a>
+
+
+        <div class="heading">
+
+            <h1>Application Details</h1>
+
+            <p>
+                Complete information about this student application.
+            </p>
+
+        </div>
+
+
+        <!-- Student Information -->
+
+        <div class="details-card">
+
+            <h2>Student Information</h2>
+
+            <div class="detail-row">
+                <span class="label">Student Name</span>
+                <span class="value">{{ application.student_name }}</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="label">Class</span>
+                <span class="value">{{ application.student_class }}</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="label">School Name</span>
+                <span class="value">{{ application.school_name }}</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="label">School Address</span>
+                <span class="value">{{ application.school_address }}</span>
+            </div>
+
+        </div>
+
+
+        <!-- Parent Information -->
+
+        <div class="details-card">
+
+            <h2>Parent Information</h2>
+
+            <div class="detail-row">
+                <span class="label">Parent Name</span>
+                <span class="value">{{ application.parent_name }}</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="label">Relationship</span>
+                <span class="value">{{ application.get_relationship_display }}</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="label">Phone Number</span>
+                <span class="value">{{ application.phone_number }}</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="label">Alternative Phone</span>
+                <span class="value">
+                    {{ application.alternative_phone|default:"Not provided" }}
+                </span>
+            </div>
+
+        </div>
+
+
+        <!-- Transportation Information -->
+
+        <div class="details-card">
+
+            <h2>Transportation Information</h2>
+
+            <div class="detail-row">
+                <span class="label">Home Address</span>
+                <span class="value">{{ application.home_address }}</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="label">Nearby Landmark</span>
+                <span class="value">
+                    {{ application.nearby_landmark|default:"Not provided" }}
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="label">Service Type</span>
+                <span class="value">{{ application.get_service_type_display }}</span>
+            </div>
+
+        </div>
+
+
+        <!-- Application Status -->
+
+        <div class="details-card">
+
+            <h2>Application Management</h2>
+
+            <div class="detail-row">
+
+                <span class="label">Current Status</span>
+
+                <span class="value">
+
+                    <span class="status {{ application.status }}">
+
+                        {{ application.get_status_display }}
+
+                    </span>
+
+                </span>
+
+            </div>
+
+            <div class="detail-row">
+                <span class="label">Submitted At</span>
+                <span class="value">
+                    {{ application.created_at|date:"d M Y, h:i A" }}
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="label">Last Updated</span>
+                <span class="value">
+                    {{ application.updated_at|date:"d M Y, h:i A" }}
+                </span>
+            </div>
+
+
+            <!-- Action Buttons -->
+
+            <div class="actions">
+
+                {% if application.status != 'approved' %}
+
+                <form method="POST"
+                      action="{% url 'confirm_application' application.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn confirm-btn">
+                        ✓ Confirm Application
+                    </button>
+
+                </form>
+
+                {% endif %}
+
+
+                <form method="POST"
+                      action="{% url 'delete_application' application.id %}"
+                      onsubmit="return confirm('Are you sure you want to delete this application?');">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn delete-btn">
+                        Delete Application
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+</body>
+
+</html>

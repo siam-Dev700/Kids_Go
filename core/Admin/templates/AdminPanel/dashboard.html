@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KidsGo | Admin Dashboard</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f8f1;
+            color: #263328;
+        }
+
+        /* =========================
+           Header
+        ========================= */
+
+        .header {
+            background: #1f7a42;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #ffe45c;
+        }
+
+        .header-text {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Header Actions */
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-actions a,
+        .header-actions button {
+            text-decoration: none;
+            border: none;
+            padding: 11px 15px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .change-password-btn {
+            background: white;
+            color: #1f7a42;
+        }
+
+        .account-settings-btn {
+            background: #e8f5e9;
+            color: #1f7a42;
+        }
+
+        .logout-btn {
+            background: #ffe45c;
+            color: #263328;
+        }
+
+        .header-actions a:hover,
+        .header-actions button:hover {
+            opacity: 0.88;
+            transform: translateY(-2px);
+        }
+
+        .header-actions form {
+            margin: 0;
+        }
+
+
+        /* =========================
+           Main Container
+        ========================= */
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #718071;
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           Summary Card
+        ========================= */
+
+        .summary-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border-left: 5px solid #1f9d55;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+        }
+
+        .summary-card h3 {
+            font-size: 14px;
+            color: #718071;
+            margin-bottom: 8px;
+        }
+
+        .summary-card h2 {
+            font-size: 30px;
+            color: #1f7a42;
+        }
+
+
+        /* =========================
+           Application List
+        ========================= */
+
+        .section-title {
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .application-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .application-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid #edf1e9;
+        }
+
+        .application-info h3 {
+            font-size: 17px;
+            margin-bottom: 9px;
+        }
+
+        .application-info p {
+            font-size: 13px;
+            color: #718071;
+            margin-top: 5px;
+            overflow-wrap: anywhere;
+        }
+
+
+        /* =========================
+           Status
+        ========================= */
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .pending {
+            background: #fff3c4;
+            color: #967000;
+        }
+
+        .contacted {
+            background: #dceeff;
+            color: #1764a0;
+        }
+
+        .approved {
+            background: #d9f7e2;
+            color: #16803d;
+        }
+
+        .rejected {
+            background: #ffe0e0;
+            color: #c0392b;
+        }
+
+
+        /* =========================
+           Action Buttons
+        ========================= */
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn {
+            border: none;
+            padding: 10px 14px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .details-btn {
+            background: #eaf5ec;
+            color: #1f7a42;
+        }
+
+        .confirm-btn {
+            background: #1f9d55;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #ffe8e8;
+            color: #d93636;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+
+        .actions form {
+            margin: 0;
+        }
+
+
+        /* =========================
+           Empty State
+        ========================= */
+
+        .empty-state {
+            background: white;
+            text-align: center;
+            padding: 50px 20px;
+            border-radius: 12px;
+            color: #718071;
+        }
+
+        .empty-state h3 {
+            color: #263328;
+            margin-bottom: 8px;
+        }
+
+
+        /* =========================
+           Mobile Responsive
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .header {
+                padding: 16px 5%;
+                gap: 14px;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .header-text {
+                font-size: 12px;
+            }
+
+            .header-actions {
+                width: 100%;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .header-actions a,
+            .header-actions button {
+                width: 100%;
+                text-align: center;
+                padding: 12px 8px;
+            }
+
+            .header-actions form {
+                width: 100%;
+            }
+
+            .container {
+                width: 92%;
+                margin: 25px auto;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+            .application-card {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 18px;
+                gap: 17px;
+            }
+
+            .application-info {
+                width: 100%;
+            }
+
+            .actions {
+                width: 100%;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .actions .btn {
+                text-align: center;
+                width: 100%;
+            }
+
+        }
+
+
+        /* =========================
+           Small Mobile
+        ========================= */
+
+        @media (max-width: 360px) {
+
+            .header-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         Header
+    ========================= -->
+
+    <header class="header">
+
+        <div class="logo">
+            Kids<span>Go</span>
+        </div>
+
+        <div class="header-text">
+            Admin Dashboard
+        </div>
+
+        <div class="header-actions">
+
+            <a href="{% url 'account_settings' %}"
+               class="account-settings-btn">
+
+                ⚙ Account Settings
+
+            </a>
+
+            <a href="{% url 'change_password' %}"
+               class="change-password-btn">
+
+                🔑 Change Password
+
+            </a>
+
+            <form method="POST" action="{% url 'admin_logout' %}">
+
+                {% csrf_token %}
+
+                <button type="submit" class="logout-btn">
+
+                    ↪ Logout
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================
+         Main Content
+    ========================= -->
+
+    <main class="container">
+
+
+        <!-- Page Heading -->
+
+        <div class="page-heading">
+
+            <h1>Applications</h1>
+
+            <p>
+                Manage all KidsGo transportation applications.
+            </p>
+
+        </div>
+
+
+
+        <!-- Total Applications -->
+
+        <div class="summary-card">
+
+            <h3>Total Applications</h3>
+
+            <h2>{{ applications.count }}</h2>
+
+        </div>
+
+
+
+        <!-- Application List -->
+
+        <h2 class="section-title">
+            All Applications
+        </h2>
+
+
+        <div class="application-list">
+
+
+            {% for application in applications %}
+
+
+            <div class="application-card">
+
+
+                <!-- Application Information -->
+
+                <div class="application-info">
+
+                    <h3>
+                        {{ application.student_name }}
+                    </h3>
+
+                    <p>
+                        Parent: {{ application.parent_name }}
+                    </p>
+
+                    <p>
+                        Phone: {{ application.phone_number }}
+                    </p>
+
+                    <p>
+                        School: {{ application.school_name }}
+                    </p>
+
+                    <p>
+                        Submitted:
+                        {{ application.created_at|date:"d M Y, h:i A" }}
+                    </p>
+
+
+                    <!-- Application Status -->
+
+                    <span class="status {{ application.status }}">
+
+                        {% if application.status == 'approved' %}
+
+                            ✓ Confirmed
+
+                        {% elif application.status == 'pending' %}
+
+                            ● Pending
+
+                        {% elif application.status == 'contacted' %}
+
+                            ● Contacted
+
+                        {% elif application.status == 'rejected' %}
+
+                            ✕ Rejected
+
+                        {% endif %}
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- Application Actions -->
+
+                <div class="actions">
+
+
+                    <!-- View Details -->
+
+                    <a href="{% url 'application_detail' application.id %}"
+                       class="btn details-btn">
+
+                        View Details
+
+                    </a>
+
+
+
+                    <!-- Confirm Application -->
+
+                    {% if application.status != 'approved' %}
+
+                    <form method="POST"
+                          action="{% url 'confirm_application' application.id %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn confirm-btn">
+
+                            ✓ Confirm
+
+                        </button>
+
+                    </form>
+
+                    {% endif %}
+
+
+
+                    <!-- Delete Application -->
+
+                    <form method="POST"
+                          action="{% url 'delete_application' application.id %}"
+                          onsubmit="return confirm('Are you sure you want to delete this application?');">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn delete-btn">
+
+                            Delete
+
+                        </button>
+
+                    </form>
+
+
+                </div>
+
+
+            </div>
+
+
+            {% empty %}
+
+
+            <!-- Empty State -->
+
+            <div class="empty-state">
+
+                <h3>No Applications Yet</h3>
+
+                <p>
+                    New applications will appear here.
+                </p>
+
+            </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+    </main>
+
+
+</body>
+
+</html>

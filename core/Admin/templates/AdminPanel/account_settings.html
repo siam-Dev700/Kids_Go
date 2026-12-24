@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KidsGo | Account Settings</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f8f1; color: #263328; }
+        .header {
+            background: #1f7a42; color: white; padding: 18px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 15px;
+        }
+        .logo { font-size: 25px; font-weight: bold; }
+        .logo span { color: #ffe45c; }
+        .header-text { font-size: 14px; font-weight: 500; }
+        .back-btn {
+            text-decoration: none; background: #ffe45c; color: #263328;
+            padding: 11px 15px; border-radius: 8px; font-size: 12px; font-weight: bold;
+        }
+        .container { width: 90%; max-width: 720px; margin: 35px auto; }
+        .page-heading { margin-bottom: 22px; }
+        .page-heading h1 { font-size: 27px; margin-bottom: 8px; }
+        .page-heading p { color: #718071; font-size: 14px; line-height: 1.5; }
+        .settings-card {
+            background: white; padding: 26px; border-radius: 12px;
+            border: 1px solid #edf1e9; box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+        }
+        .section-title { font-size: 18px; margin-bottom: 18px; color: #1f7a42; }
+        .form-group { margin-bottom: 17px; }
+        label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 8px; }
+        input {
+            width: 100%; padding: 13px 14px; border: 1px solid #dce5d9;
+            border-radius: 8px; font-size: 14px; color: #263328; outline: none; background: #fff;
+        }
+        input:focus { border-color: #1f9d55; box-shadow: 0 0 0 3px rgba(31,157,85,0.10); }
+        .error { color: #c0392b; font-size: 12px; margin-top: 6px; }
+        .submit-btn {
+            width: 100%; border: none; background: #1f9d55; color: white;
+            padding: 14px; border-radius: 8px; font-size: 14px; font-weight: bold;
+            cursor: pointer; transition: 0.2s;
+        }
+        .submit-btn:hover { background: #1f7a42; }
+        @media (max-width: 600px) {
+            .header { padding: 16px 5%; }
+            .logo { font-size: 23px; }
+            .header-text { width: 100%; order: 3; font-size: 12px; }
+            .container { width: 92%; margin: 25px auto; }
+            .page-heading h1 { font-size: 23px; }
+            .settings-card { padding: 19px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">Kids<span>Go</span></div>
+        <div class="header-text">Account Settings</div>
+        <a href="{% url 'dashboard' %}" class="back-btn">← Dashboard</a>
+    </header>
+
+    <main class="container">
+        <div class="page-heading">
+            <h1>Account Settings</h1>
+            <p>Update your admin username and email address.</p>
+        </div>
+
+        <section class="settings-card">
+            <form method="POST">
+                {% csrf_token %}
+
+                <h2 class="section-title">Account Information</h2>
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username"
+                           value="{{ request.user.username }}" autocomplete="username" required>
+                    {% if errors.username %}<div class="error">{{ errors.username }}</div>{% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email"
+                           value="{{ request.user.email }}" autocomplete="email">
+                    {% if errors.email %}<div class="error">{{ errors.email }}</div>{% endif %}
+                </div>
+
+                <button type="submit" class="submit-btn">Save Changes</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
